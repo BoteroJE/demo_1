@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07101d" />
+  <meta name="description" content="DistribuFlow: demo frontend para la gestión de distribuidoras y comercializadoras." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2307111f%22/><path d=%22M17 19h18c8 0 13 5 13 13s-5 13-13 13H17V19Zm10 8v10h8c3 0 5-2 5-5s-2-5-5-5h-8Z%22 fill=%22%2356e0c5%22/></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>DistribuFlow | Demo comercial</title>
+</head>
+<body>
+  <div class="app-shell">
+    <button id="sidebar-backdrop" class="sidebar-backdrop" aria-label="Cerrar menú"></button>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">D</div>
+        <div class="brand-copy">
+          <strong>DistribuFlow</strong>
+          <span>Operations demo</span>
+        </div>
+        <button id="close-sidebar" class="icon-button sidebar-close" aria-label="Cerrar menú">×</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navegación principal">
+        <p class="nav-label">OPERACIÓN</p>
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Resumen</button>
+        <button class="nav-item" data-view="inventory"><span class="nav-icon">▦</span>Inventario</button>
+        <button class="nav-item" data-view="orders"><span class="nav-icon">▣</span>Pedidos</button>
+        <button class="nav-item" data-view="clients"><span class="nav-icon">◎</span>Clientes</button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">⌁</span>Analítica</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="demo-card">
+          <span class="demo-dot"></span>
+          <strong>Modo demostración</strong>
+          <p>Datos simulados y almacenados únicamente en este navegador.</p>
+          <button id="reset-demo" class="reset-link">Restablecer datos</button>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">JB</div>
+          <div><strong>Juan Botero</strong><span>Administrador</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <button id="open-sidebar" class="icon-button menu-button" aria-label="Abrir menú">☰</button>
+          <div><span>Centro de operaciones</span><h1 id="view-title">Resumen</h1></div>
+        </div>
+        <div class="topbar-actions">
+          <label class="global-search"><span>⌕</span><input id="global-search" placeholder="Buscar pedido o cliente..." /></label>
+          <button id="theme-toggle" class="icon-button" aria-label="Cambiar tema">☀</button>
+          <button class="icon-button notification-button" aria-label="Notificaciones">♢<i></i></button>
+          <button id="new-order" class="primary-button"><span class="button-icon">＋</span><span class="button-label">Nuevo pedido</span></button>
+        </div>
+      </header>
+
+      <div id="view-root" class="page-content" aria-live="polite"></div>
+      <footer class="app-footer"><span>DistribuFlow · Demo frontend</span><span>HTML + CSS + JavaScript · Sin backend · Lista para Vercel</span></footer>
+    </main>
+  </div>
+
+  <div id="order-modal" class="modal-backdrop hidden" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading">
+        <div><span class="eyebrow">REGISTRO RÁPIDO</span><h2 id="modal-title">Nuevo pedido</h2></div>
+        <button id="close-modal" class="icon-button" aria-label="Cerrar">×</button>
+      </div>
+      <form id="order-form">
+        <label>Cliente<select id="order-client" required></select></label>
+        <div class="form-grid">
+          <label>Ciudad<input id="order-city" required /></label>
+          <label>Número de referencias<input id="order-items" type="number" min="1" value="8" required /></label>
+        </div>
+        <label>Valor estimado (COP)<input id="order-value" type="number" min="1000" step="1000" value="1250000" required /></label>
+        <div class="modal-note"><strong>Demo sin backend</strong><span>El pedido se guardará en el almacenamiento local del navegador.</span></div>
+        <div class="modal-actions"><button id="cancel-modal" type="button" class="secondary-button">Cancelar</button><button type="submit" class="primary-button">Crear pedido</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"><span>✓</span><strong id="toast-message"></strong></div>
+  <script src="./app.js"></script>
+</body>
+</html>
